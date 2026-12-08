@@ -11,6 +11,8 @@ function getImage(key) {
 
 // 경력 케이스와 대표 프로젝트가 같은 틀(자동화 / 확인)로 읽히게 하는 카드
 export default function CaseCard({ project, onOpen, showImage = false }) {
+  // 자동화가 아닌 케이스(재현 테스트 등)는 labels로 두 칸의 이름을 바꾼다
+  const [leftLabel, rightLabel] = project.labels ?? ['자동화', '확인'];
   const imageSrc = showImage ? getImage(project.thumbnail) : null;
 
   return (
@@ -31,13 +33,13 @@ export default function CaseCard({ project, onOpen, showImage = false }) {
 
         <div className={styles.columns}>
           <div>
-            <span className={styles.label}>자동화</span>
+            <span className={styles.label}>{leftLabel}</span>
             <ul className={styles.list}>
               {project.automation.map((item) => <li key={item}>{item}</li>)}
             </ul>
           </div>
           <div>
-            <span className={styles.label}>확인</span>
+            <span className={styles.label}>{rightLabel}</span>
             <ul className={styles.list}>
               {project.verification.map((item) => <li key={item}>{item}</li>)}
             </ul>
