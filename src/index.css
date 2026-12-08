@@ -110,6 +110,18 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.3s ease, color 0.3s ease;
+  /* 한글은 어절 단위로 줄바꿈(단어 중간에서 끊기지 않게), 긴 URL·영문만 예외로 끊음 */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* 제목은 줄 길이를 고르게, 본문은 마지막 줄에 한 단어만 남지 않게 */
+h1, h2, h3, h4 {
+  text-wrap: balance;
+}
+
+p, li, blockquote, dd {
+  text-wrap: pretty;
 }
 
 a {
